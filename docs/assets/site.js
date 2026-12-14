@@ -38,7 +38,7 @@ if(scene){const $=id=>document.getElementById(id),clock=$('clock'),btext=$('btex
  const TUBE=[['Alex','this is so chill'],['mina','who else is up at 2am'],['K.','first time here, loving it'],['dan_99','LET\u2019S GOO'],['ola','hi from poland'],['sam','can\u2019t sleep again lol'],['juno','one more video then bed'],['pat','the vibe'],['rin','playing this on repeat'],['lu','it\u2019s so late']];
  const COL=['#6A7AC9','#E8A598','#9CC4B0','#D9B3E0','#EBC18A','#8FB8D9'];
  let timers=[],ticker,tubeTick,clipTick,visible=false,tick=0,ti=0;
- const T=tt?(/[?&]ugc\b/.test(location.search)?.45:.65):1,at=(ms,fn)=>timers.push(setTimeout(fn,ms*T));
+ const T=tt?(/[?&]ugc\b/.test(location.search)?1:.65):1,at=(ms,fn)=>timers.push(setTimeout(fn,ms*T));
  const set=(s,t,b)=>{scene.dataset.s=s;if(t)clock.textContent=t;if(b!=null)beats.forEach((e,i)=>e.classList.toggle('on',i===b))};
  const home=on=>scene.classList.toggle('home',on);
  const show=id=>$(id).classList.add('on');
@@ -59,6 +59,7 @@ if(scene){const $=id=>document.getElementById(id),clock=$('clock'),btext=$('btex
   track.classList.add('rolling');
   // every app gets the same three beats: heads-up, time's up, shield, then it folds into its icon
   const night=(A,name,el,t1,t2,cleanup)=>{
+   if(ugc&&A===0){at(3200,()=>{btext.textContent='Time\u2019s up.';set('n2',t2,1)});at(4700,()=>{cleanup&&cleanup();drop(name)});return}
    at(A+2200,()=>{btext.textContent='10 minutes. Finish the thing, not the feed.';set('n1',t1,0)});
    at(A+4000,()=>set('feed'));
    at(A+4300,()=>{btext.textContent='Time\u2019s up.';set('n2',t2,1)});
@@ -91,8 +92,8 @@ if(scene){const $=id=>document.getElementById(id),clock=$('clock'),btext=$('btex
   at(34500,()=>pop(cldbl));
   night(30600,'Clips',tgt3,'23:30','23:40',()=>clearInterval(clipTick));
   if(tt){const cap=$('tcap'),end=$('tend');
-   (ugc?[[0,'POV: \u201Cone more video\u201D<br>3 hours ago'],[4000,'so I built an app<br>that locks me out']]:[[0,'POV: it\u2019s 1am.<br>\u201COne more video.\u201D'],[2200,'Noffly warns you first'],[4300,'Then it\u2019s bedtime'],[5600,'Open a blocked app<br>and meet the shield'],[8000,'Swipe it away.<br>It stays locked.'],[10400,'Live streams too'],[15800,'Same shield'],[20400,'Chats too'],[26000,'Same shield'],[30600,'Short videos too'],[36200,'Same shield'],[38800,'Locked until morning.']]).forEach(c=>at(c[0],()=>{cap.innerHTML=c[1]}));
-   at(ugc?8900:40700,()=>{cap.innerHTML='';if(ugc)end.querySelector('em').textContent='Link in bio';end.classList.add('on')})}
+   (ugc?[[0,'POV: \u201Cone more video\u201D<br>3 hours ago'],[3000,'so I built an app<br>that locks me out']]:[[0,'POV: it\u2019s 1am.<br>\u201COne more video.\u201D'],[2200,'Noffly warns you first'],[4300,'Then it\u2019s bedtime'],[5600,'Open a blocked app<br>and meet the shield'],[8000,'Swipe it away.<br>It stays locked.'],[10400,'Live streams too'],[15800,'Same shield'],[20400,'Chats too'],[26000,'Same shield'],[30600,'Short videos too'],[36200,'Same shield'],[38800,'Locked until morning.']]).forEach(c=>at(c[0],()=>{cap.innerHTML=c[1]}));
+   at(ugc?6900:40700,()=>{cap.innerHTML='';if(ugc)end.querySelector('em').textContent='Link in bio';end.classList.add('on')})}
   else at(41900,()=>{if(visible)play()})};
  if(calm){reset();home(true);locks.forEach(l=>l.classList.add('locked'));set('home','22:31',2)}else{
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)play();else{timers.forEach(clearTimeout);[ticker,tubeTick,clipTick].forEach(clearInterval)}},{threshold:.4}).observe(scene);
