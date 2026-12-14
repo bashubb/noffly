@@ -54,43 +54,43 @@ if(scene){const $=id=>document.getElementById(id),clock=$('clock'),btext=$('btex
  const iconPos=el=>{const a=el.getBoundingClientRect(),s=scene.getBoundingClientRect();return [((a.left+a.width/2-s.left)/s.width*100)+'%',((a.top+a.height/2-s.top)/s.height*100)+'%']};
  const drop=name=>{hbar.classList.remove('swipe');op.style.transition='none';op.style.transform='scale(.97)';op.style.borderRadius='44px';void op.offsetWidth;op.style.transition='';op.style.transform='';op.style.borderRadius='';op.style.setProperty('--ox','50%');op.style.setProperty('--oy','50%');shieldP.textContent=name+' is blocked until 7:00.';set('shield',null,2)};
  const goHome=(el,t,ms)=>{at(ms,()=>hbar.classList.add('swipe'));at(ms+300,()=>{const p=iconPos(el);op.style.setProperty('--ox',p[0]);op.style.setProperty('--oy',p[1]);scene.classList.add('after');layers.forEach(l=>l.classList.remove('on'));home(true);set('back',t)});at(ms+900,()=>el.classList.add('locked'))};
- const openApp=(el,id,t,ms)=>{at(ms,()=>el.classList.add('tap'));at(ms+250,()=>{el.classList.remove('tap');const p=iconPos(el);scene.style.setProperty('--ox',p[0]);scene.style.setProperty('--oy',p[1]);home(false);set('feed',t);show(id)})};
+ const openApp=(el,id,t,ms)=>{at(ms,()=>el.classList.add('tap'));at(ms+250,()=>{el.classList.remove('tap');const p=iconPos(el);scene.style.setProperty('--ox',p[0]);scene.style.setProperty('--oy',p[1]);home(false);set('feed',t,-1);show(id)})};
  const play=()=>{reset();
   track.classList.add('rolling');
-  // 1 · Scroll (a feed): heads-up, time's up, shield, home
+  // every app gets the same three beats: heads-up, time's up, shield, then it folds into its icon
+  const night=(A,name,el,t1,t2,cleanup)=>{
+   at(A+2200,()=>{btext.textContent='10 minutes. Finish the thing, not the feed.';set('n1',t1,0)});
+   at(A+4000,()=>set('feed'));
+   at(A+4300,()=>{btext.textContent='Time\u2019s up.';set('n2',t2,1)});
+   at(A+5600,()=>{cleanup&&cleanup();drop(name)});
+   goHome(el,t2,A+7800)};
+  // 1 · Scroll (a feed)
   ticker=setInterval(()=>{tick++;if(tick%3===0||Math.random()<.5)fly();if(tick%2===0)likes.forEach((l,i)=>{l.textContent=(base[i]+tick*(i+2)).toLocaleString('en-US')+' likes'})},330);
   [900,3000].forEach(ms=>at(ms,()=>pop(dbl)));
   COMMENTS.forEach((c,i)=>at(700+i*1300,()=>say(c[0],c[1])));
-  at(2600,()=>{btext.textContent='10 minutes. Finish the thing, not the feed.';set('n1','22:20',0)});
-  at(5000,()=>set('feed'));
-  at(5300,()=>{btext.textContent='Time\u2019s up.';set('n2','22:30',1)});
-  at(6800,()=>{clearInterval(ticker);drop('Scroll')});
-  goHome(tgt,'22:30',9200);
+  night(0,'Scroll',tgt,'22:20','22:30',()=>clearInterval(ticker));
   // 2 · Tube (a live stream chat)
-  openApp(tgt4,'ltube','22:34',11300);
-  at(11900,()=>{tubeMsg();tubeTick=setInterval(tubeMsg,520)});
-  at(16800,()=>{clearInterval(tubeTick);drop('Tube')});
-  goHome(tgt4,'22:34',19000);
+  openApp(tgt4,'ltube','22:40',10200);
+  at(10900,()=>{tubeMsg();tubeTick=setInterval(tubeMsg,520)});
+  night(10200,'Tube',tgt4,'22:40','22:50',()=>clearInterval(tubeTick));
   // 3 · Chat (a messenger)
-  openApp(tgt2,'lchat','22:38',21000);
-  at(22000,()=>bub('in','are you still up?'));
-  at(22900,()=>{window._d=dots()});
-  at(23800,()=>{window._d&&window._d.remove();bub('in','you have to see this')});
-  [...'omg send it'].forEach((c,i)=>at(24200+i*90,()=>{cin.textContent='omg send it'.slice(0,i+1);send.classList.add('go')}));
-  at(25400,()=>{cin.textContent='';send.classList.remove('go');bub('out','omg send it')});
-  at(26000,()=>{window._d=dots()});
-  at(26600,()=>{window._d&&window._d.remove();const p=document.createElement('div');p.className='pic2';msgs.appendChild(p)});
-  at(28000,()=>drop('Chat'));
-  goHome(tgt2,'22:38',30200);
+  openApp(tgt2,'lchat','23:00',20400);
+  at(21100,()=>bub('in','are you still up?'));
+  at(21900,()=>{window._d=dots()});
+  at(22700,()=>{window._d&&window._d.remove();bub('in','you have to see this')});
+  [...'omg send it'].forEach((c,i)=>at(23000+i*90,()=>{cin.textContent='omg send it'.slice(0,i+1);send.classList.add('go')}));
+  at(24200,()=>{cin.textContent='';send.classList.remove('go');bub('out','omg send it')});
+  at(24700,()=>{window._d=dots()});
+  at(25300,()=>{window._d&&window._d.remove();const p=document.createElement('div');p.className='pic2';msgs.appendChild(p)});
+  night(20400,'Chat',tgt2,'23:00','23:10');
   // 4 · Clips (short videos)
-  openApp(tgt3,'lclips','22:41',32200);
-  at(32900,()=>{let n=482;clipTick=setInterval(()=>{n+=1+Math.random()*2|0;clk.textContent=n+'K'},420)});
-  at(33900,()=>{pop(cldbl);clheart.classList.add('liked')});
-  at(35200,()=>{clstack.classList.add('next');clwho.textContent='@tomas';clcap.textContent='the sea at 1am';clheart.classList.remove('liked')});
-  at(36300,()=>pop(cldbl));
-  at(37500,()=>{clearInterval(clipTick);drop('Clips')});
-  goHome(tgt3,'22:41',39700);
-  at(43200,()=>{if(visible)play()})};
+  openApp(tgt3,'lclips','23:30',30600);
+  at(31300,()=>{let n=482;clipTick=setInterval(()=>{n+=1+Math.random()*2|0;clk.textContent=n+'K'},420)});
+  at(32100,()=>{pop(cldbl);clheart.classList.add('liked')});
+  at(33400,()=>{clstack.classList.add('next');clwho.textContent='@tomas';clcap.textContent='the sea at 1am';clheart.classList.remove('liked')});
+  at(34500,()=>pop(cldbl));
+  night(30600,'Clips',tgt3,'23:30','23:40',()=>clearInterval(clipTick));
+  at(41900,()=>{if(visible)play()})};
  if(calm){reset();home(true);locks.forEach(l=>l.classList.add('locked'));set('home','22:31',2)}else{
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)play();else{timers.forEach(clearTimeout);[ticker,tubeTick,clipTick].forEach(clearInterval)}},{threshold:.4}).observe(scene);
   document.getElementById('replay').addEventListener('click',play)}}
