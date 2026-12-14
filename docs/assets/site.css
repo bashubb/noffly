@@ -148,22 +148,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}footer span{margin-right:auto}
 .target .face{position:absolute;inset:0;border-radius:15px;background:linear-gradient(160deg,#F2A38A,#D9627A)}.target .face svg{position:absolute;inset:22%;width:56%;height:56%}
 .target .lock{position:absolute;inset:0;border-radius:15px;background:#5b5b61e6;display:grid;place-items:center;opacity:0;transition:opacity .6s var(--ease)}.target .lock svg{width:46%;height:46%}
 .target.locked .lock{opacity:1}.target.tap{transform:scale(.92);transition:transform .2s var(--ease)}
-.l-open{inset:0;background:linear-gradient(160deg,#F2A38A,#D9627A);border-radius:15px;opacity:0;transform-origin:var(--ox,12%) var(--oy,30%);transform:scale(.18)}
 /* the shield as iOS draws it from our configuration: one flat colour, the icon, the text, two small buttons, all in one block */
 .l-shield{inset:0;z-index:4;background:#121726;opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 24px;transition:opacity .25s linear}
 .l-shield img{width:104px;height:auto;margin-bottom:22px}.l-shield h3{font-size:22px;line-height:28px;font-weight:700;color:#F2EDE3;letter-spacing:0}
 .l-shield p{color:#8E96AA;font-size:15px;line-height:21px;margin:8px 0 34px;max-width:240px}
 .btn1{width:190px;padding:13px 0;border-radius:14px;background:#2E3752;color:var(--amber);font-weight:600;font-size:16px;transition:transform .2s var(--ease)}.btn1.press{transform:scale(.96)}
 .btn2{padding:13px;color:#8E96AA;font-weight:600;font-size:16px}
-.banner{top:44px;margin:0 10px;z-index:9;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:22px;background:#2A3250;transform:translateY(-160%);transition:transform .6s var(--ease)}
+.banner{top:44px;margin:0 10px;z-index:9;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:22px;background:#2A3250;transform:translateY(-260%);opacity:0;transition:transform .6s var(--ease),opacity .3s linear}
 .banner img{width:40px;height:40px;border-radius:10px;flex:none}.banner>div{flex:1;min-width:0}.banner small{display:flex;justify-content:space-between;font-size:12px;line-height:16px;color:#9AA2B6;font-weight:600}.banner small i{font-style:normal;font-weight:400}.banner b{display:block;font-size:15px;line-height:20px;font-weight:600;color:#fff}
-.scene[data-s=n1] .banner,.scene[data-s=n2] .banner{transform:none}
+.scene[data-s=n1] .banner,.scene[data-s=n2] .banner{transform:none;opacity:1}
 .scene.home .l-feed{opacity:0}.scene.home .l-home{opacity:1}
-.scene[data-s=open] .l-open{opacity:1;transform:none;border-radius:44px;transition:transform .45s var(--ease),border-radius .45s var(--ease)}
-.scene[data-s=shield] .l-open{opacity:1;transform:none;border-radius:44px}
-.scene[data-s=back] .l-open{opacity:0;transform:none;border-radius:44px;transition:opacity .3s linear}
-.scene[data-s=shield] .l-shield{opacity:1}
-.replay{grid-column:2;text-align:center;margin-top:-32px}.replay button{background:none;border:0;color:var(--muted);font:600 14px Outfit,sans-serif;cursor:pointer;padding:8px 16px}
+.scene[data-s=open] .scene[data-s=shield] .scene[data-s=back] .replay{grid-column:2;text-align:center;margin-top:-32px}.replay button{background:none;border:0;color:var(--muted);font:600 14px Outfit,sans-serif;cursor:pointer;padding:8px 16px}
 @media (max-width:720px),(pointer:coarse) and (max-height:540px){.watch .wrap{grid-template-columns:1fr;gap:32px}.scene{margin-inline:auto;width:min(300px,78vw)}.replay{grid-column:1;margin-top:-16px}.beats li{padding:12px 16px}}
 @media (prefers-reduced-motion:reduce){.track,.sheet,.banner,.l-feed,.l-home,.l-shield,.target .lock{transition:none}.bigheart.pop{animation:none}}
 
@@ -181,3 +176,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}footer span{margin-right:auto}
 .vbadge{position:absolute;top:10px;right:10px;padding:3px 9px;border-radius:12px;background:#10131Fcc;color:#fff;font:600 12px/18px -apple-system,system-ui,sans-serif;font-style:normal}
 .vbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff40;display:block}.vbar u{display:block;height:100%;background:#fff;transform-origin:0 50%;animation:vbar 5s linear infinite}@keyframes vbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.vbar u,.fl{animation:none}}
+
+/* the shield is the app opening: it grows out of the icon and, thrown off with a swipe, shrinks back into it */
+.l-shield{overflow:hidden;transform-origin:var(--ox,12%) var(--oy,30%);transform:scale(.18);border-radius:15px;opacity:0}
+.scene[data-s=shield] .l-shield{opacity:1;transform:none;border-radius:44px;transition:transform .45s var(--ease),border-radius .45s var(--ease),opacity .1s linear}
+.scene[data-s=back] .l-shield{opacity:0;transform:scale(.18);border-radius:15px;transition:transform .5s var(--ease),border-radius .5s var(--ease),opacity .2s .3s linear}
+.hbar{bottom:8px;left:50%;right:auto;width:112px;height:4px;margin-left:-56px;border-radius:2px;background:#fff;z-index:10;opacity:0;transition:opacity .3s linear,transform .35s var(--ease)}
+.scene[data-s=shield] .hbar{opacity:.85}.hbar.swipe{transform:translateY(-70px);opacity:0}
