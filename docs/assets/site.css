@@ -265,3 +265,4 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}footer span{margin-right:auto}
 
 /* ?tiktok&ugc: native-looking captions */
 .ugc #tcap{font:700 70px/84px Outfit,sans-serif;-webkit-text-stroke:14px #0A0A0F;paint-order:stroke fill;letter-spacing:0}
+.tiktok .scene{border-radius:72px!important;overflow:hidden}
