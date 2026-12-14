@@ -101,4 +101,15 @@ if(scene){const $=id=>document.getElementById(id),clock=$('clock'),btext=$('btex
 // phones: the recorded loop plays while it is on screen
 const clip=document.getElementById('film');
 if(clip){const phone=matchMedia('(max-width:720px),(pointer:coarse) and (max-height:540px)').matches;
- if(phone&&!calm){new IntersectionObserver(([e])=>{e.isIntersecting?clip.play().catch(()=>{}):clip.pause()},{threshold:.4}).observe(clip)}}
+ if(phone){
+  // iOS blocks autoplay in Low Power Mode and with Reduce Motion: always give a play button
+  const wrap=document.createElement('div');wrap.className='film-wrap';clip.parentNode.insertBefore(wrap,clip);wrap.appendChild(clip);
+  const btn=document.createElement('button');btn.type='button';btn.className='film-play';btn.setAttribute('aria-label','Play the video');btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';wrap.appendChild(btn);
+  let userPaused=false;
+  const sync=()=>btn.classList.toggle('on',clip.paused);
+  const go=()=>{userPaused=false;return clip.play().then(sync,sync)};
+  btn.addEventListener('click',go);
+  clip.addEventListener('click',()=>{if(clip.paused)go();else{userPaused=true;clip.pause()}});
+  ['play','pause','ended'].forEach(ev=>clip.addEventListener(ev,sync));
+  new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!calm&&!userPaused)clip.play().then(sync,sync)}else clip.pause()},{threshold:.4}).observe(clip);
+  sync()}}
