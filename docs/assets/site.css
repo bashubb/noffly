@@ -262,3 +262,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}footer span{margin-right:auto}
 .tiktok #tend{display:flex;position:fixed;inset:0;z-index:20;background:#0B0E18;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
 .tiktok #tend.on{opacity:1}.tiktok #tend img{width:260px;height:260px;border-radius:60px}
 .tiktok #tend b{font:700 96px/1 Outfit,sans-serif;color:#F2EDE3}.tiktok #tend span{font:500 56px/68px Outfit,sans-serif;color:#EBC18A}.tiktok #tend em{font:500 40px/1 Outfit,sans-serif;font-style:normal;color:#8E96AA;margin-top:30px}
+
+/* ?tiktok&ugc: native-looking captions */
+.ugc #tcap{font:700 70px/84px Outfit,sans-serif;-webkit-text-stroke:14px #0A0A0F;paint-order:stroke fill;letter-spacing:0}

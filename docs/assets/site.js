@@ -1,5 +1,5 @@
 document.documentElement.classList.add('js');
-const tt=/[?&]tiktok\b/.test(location.search),film=tt||/[?&]film\b/.test(location.search);if(film){document.documentElement.classList.add('film');document.documentElement.style.setProperty('--k',tt?1340/693.33:innerWidth/320)}if(tt)document.documentElement.classList.add('tiktok');
+const tt=/[?&]tiktok\b/.test(location.search),film=tt||/[?&]film\b/.test(location.search);if(film){document.documentElement.classList.add('film');document.documentElement.style.setProperty('--k',tt?1340/693.33:innerWidth/320)}if(tt)document.documentElement.classList.add('tiktok');const ugc=tt&&/[?&]ugc\b/.test(location.search);if(ugc)document.documentElement.classList.add('ugc');
 const once=(els,margin,step=0)=>{const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{setTimeout(()=>e.target.classList.add('on'),i*step);io.unobserve(e.target)}),{rootMargin:margin});els.forEach(el=>io.observe(el))};
 once(document.querySelectorAll('.reveal'),'0px 0px -8% 0px');
 const line=document.querySelector('.tagline p');
@@ -91,8 +91,8 @@ if(scene){const $=id=>document.getElementById(id),clock=$('clock'),btext=$('btex
   at(34500,()=>pop(cldbl));
   night(30600,'Clips',tgt3,'23:30','23:40',()=>clearInterval(clipTick));
   if(tt){const cap=$('tcap'),end=$('tend');
-   [[0,'POV: it\u2019s 1am.<br>\u201COne more video.\u201D'],[2200,'Noffly warns you first'],[4300,'Then it\u2019s bedtime'],[5600,'Open a blocked app<br>and meet the shield'],[8000,'Swipe it away.<br>It stays locked.'],[10400,'Live streams too'],[15800,'Same shield'],[20400,'Chats too'],[26000,'Same shield'],[30600,'Short videos too'],[36200,'Same shield'],[38800,'Locked until morning.']].forEach(c=>at(c[0],()=>{cap.innerHTML=c[1]}));
-   at(40700,()=>{cap.innerHTML='';end.classList.add('on')})}
+   (ugc?[[0,'POV: \u201Cone more video\u201D<br>3 hours ago'],[2200,'so I built an app<br>that locks me out'],[4300,'it warns me first'],[5600,'then I open Scroll\u2026<br>and this happens'],[8000,'swipe it away.<br>still locked \u{1F62D}'],[10400,'live streams too'],[15800,'same shield'],[20400,'chats too'],[26000,'same shield'],[30600,'and short videos'],[36200,'same shield'],[38800,'I made it for myself.<br>it\u2019s on the App Store now']]:[[0,'POV: it\u2019s 1am.<br>\u201COne more video.\u201D'],[2200,'Noffly warns you first'],[4300,'Then it\u2019s bedtime'],[5600,'Open a blocked app<br>and meet the shield'],[8000,'Swipe it away.<br>It stays locked.'],[10400,'Live streams too'],[15800,'Same shield'],[20400,'Chats too'],[26000,'Same shield'],[30600,'Short videos too'],[36200,'Same shield'],[38800,'Locked until morning.']]).forEach(c=>at(c[0],()=>{cap.innerHTML=c[1]}));
+   at(40700,()=>{cap.innerHTML='';if(ugc)end.querySelector('em').textContent='Link in bio';end.classList.add('on')})}
   else at(41900,()=>{if(visible)play()})};
  if(calm){reset();home(true);locks.forEach(l=>l.classList.add('locked'));set('home','22:31',2)}else{
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)play();else{timers.forEach(clearTimeout);[ticker,tubeTick,clipTick].forEach(clearInterval)}},{threshold:.4}).observe(scene);
