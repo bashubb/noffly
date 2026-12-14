@@ -208,3 +208,35 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}footer span{margin-right:auto}
  .scene{display:none}.scene-film{display:block;width:min(300px,78vw);aspect-ratio:9/19.5;margin-inline:auto;border-radius:44px;background:#0B0E18;object-fit:cover}
  .beats li{opacity:1}.replay{display:none}
 }
+
+/* layers: each app slides in over the one before */
+.layer{position:absolute;inset:0;transform:translateX(100%);transition:transform .5s var(--ease),opacity .6s var(--ease)}.layer.on{transform:none}.scene.home .layer{opacity:0}
+.l-clips{z-index:5;background:#0A0714;color:#fff;overflow:hidden}.l-tube{z-index:6;background:#0F0F12;color:#fff;display:flex;flex-direction:column}.l-chat{z-index:7}.l-shield{z-index:7}
+/* Clips: one full-screen video at a time, swiped up */
+.cl-stack{position:absolute;left:0;right:0;top:0;height:200%;transition:transform .55s var(--ease)}.cl-stack.next{transform:translateY(-50%)}
+.cl-vid{position:relative;height:50%;overflow:hidden}.cl-vid>i{position:absolute;display:block}
+.v1{background:linear-gradient(180deg,#1B1040 0,#7B2A8A 45%,#FF4F8B 80%,#FFB36B)}.v2{background:linear-gradient(180deg,#06243A 0,#0F6B83 50%,#59D0C2 85%,#F3F0C8)}
+.cl-vid .sun{left:56%;top:34%;width:110px;height:110px;border-radius:50%;background:#FFE29A;animation:bob 6s ease-in-out infinite}
+.cl-vid .hill{bottom:0;width:140%;height:34%;border-radius:50% 50% 0 0;left:-20%;animation:drift 9s ease-in-out infinite alternate}.cl-vid .hill.a{background:#2A1450}.cl-vid .hill.b{height:22%;background:#150A2A;animation-duration:6s;animation-direction:alternate-reverse}
+.v2 .hill.a{background:#0B4A5E}.v2 .hill.b{background:#06303F}
+.cl-vid .road{left:50%;bottom:0;width:6px;height:22%;margin-left:-3px;background:repeating-linear-gradient(180deg,#fff 0 18px,transparent 18px 38px);animation:road 1s linear infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}@keyframes drift{to{transform:translateX(40px)}}@keyframes road{to{background-position:0 38px}}
+.cl-top{position:absolute;top:50px;left:0;right:0;display:flex;justify-content:center;gap:22px;font-size:15px;font-weight:600;z-index:2}.cl-top b{opacity:.6}.cl-top b.on{opacity:1;border-bottom:2px solid #fff;padding-bottom:3px}
+.cl-rail{position:absolute;right:10px;bottom:70px;display:grid;justify-items:center;gap:6px;z-index:2}.cl-rail small{font-size:11px;font-weight:600;margin-top:-2px}
+.cl-rail .ic svg{width:34px;height:34px;fill:#fff;display:block}.cl-rail .ic:nth-of-type(n+2) svg{fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.cl-rail .ic.liked svg{fill:#FF3B5C;transform:scale(1.15);transition:transform .25s var(--ease)}
+.cl-rail .av{position:relative;width:42px;height:42px;border-radius:50%;background:linear-gradient(160deg,#F2A38A,#D9627A);border:2px solid #fff;margin-bottom:10px}.cl-rail .av u{position:absolute;left:50%;bottom:-9px;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:#FF2D55;text-decoration:none;font-size:14px;line-height:18px;text-align:center}
+.cl-rail .disc{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#222 0 25%,#555 26% 40%,#111 41%);border:6px solid #333;margin-top:6px;animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.cl-cap{position:absolute;left:14px;right:78px;bottom:26px;z-index:2;display:grid;gap:3px;font-size:14px;line-height:19px}.cl-cap b{font-weight:700}.cl-cap em{font-style:normal;font-size:12px;opacity:.85}
+.cl-dbl{position:absolute;left:50%;top:44%;width:96px;height:96px;margin:-48px 0 0 -48px;fill:#fff;opacity:0;z-index:3}.cl-dbl.pop{animation:pop .9s var(--ease)}
+.cl-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff40;z-index:2}.cl-bar u{display:block;height:100%;background:#fff;transform-origin:0 50%;animation:vbar 6s linear infinite}
+/* Tube: a live stream and its chat */
+.tb-play{position:relative;flex:none;height:224px;padding-top:44px;background:linear-gradient(180deg,#26324F,#6A5A9A 70%,#F2A38A);overflow:hidden}
+.tb-play .tsun{position:absolute;left:58%;top:84px;width:56px;height:56px;border-radius:50%;background:#FFE29A}.tb-play .thill{position:absolute;left:-10%;bottom:-40px;width:120%;height:90px;border-radius:50% 50% 0 0;background:#1B1F36}
+.live{position:absolute;left:10px;bottom:10px;padding:2px 8px;border-radius:4px;background:#E02B2B;font:700 11px/16px -apple-system,system-ui,sans-serif;font-style:normal;z-index:1}.tb-view{position:absolute;right:10px;bottom:10px;font:600 12px/18px -apple-system,system-ui,sans-serif;z-index:1}
+.tb-title{flex:none;padding:10px 14px;border-bottom:1px solid #26262c;display:grid;gap:2px}.tb-title b{font-size:15px;line-height:20px}.tb-title span{font-size:12px;color:#9A9AA2}
+.tb-chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:10px 14px;overflow:hidden;font-size:13px;line-height:17px}
+.tb-chat p{display:flex;gap:8px;animation:cin .3s var(--ease)}.tb-chat p i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--c,#6A7AC9)}.tb-chat p b{font-weight:600;color:var(--c,#9AA2B6);margin-right:5px}
+.tb-chat p.sc{display:block;padding:8px 12px;border-radius:12px;background:#EBC18A;color:#141826}.tb-chat p.sc b{color:#141826;display:block}
+.tb-in{flex:none;display:flex;align-items:center;gap:10px;margin:0 12px 22px;padding:8px 14px;border-radius:20px;background:#1E1E24;font-size:13px;color:#9A9AA2}.tb-in i{width:22px;height:22px;border-radius:50%;background:#3A4466}
+.film .scene{display:block!important}.film .scene-film{display:none!important}
