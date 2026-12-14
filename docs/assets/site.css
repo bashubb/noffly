@@ -242,3 +242,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}footer span{margin-right:auto}
 .film .scene{display:block!important}.film .scene-film{display:none!important}
 .pic .art{position:absolute;inset:0;width:100%;height:100%;display:block}.pic{overflow:hidden;background:#161B33}
 .scene.nt,.scene.nt *{transition:none!important}
+
+/* apps open out of their icon and fold back into it */
+.scene .layer{transform:scale(.2);opacity:0;border-radius:30px;transform-origin:var(--ox,50%) var(--oy,50%);transition:transform .5s var(--ease),opacity .25s linear,border-radius .5s var(--ease)}
+.scene .layer.on{transform:none;opacity:1;border-radius:0}.scene.home .layer{opacity:0}
+.target .face{opacity:1}#tgt2 .face{background:linear-gradient(160deg,#5BE06B,#2FBF4A)}
+/* once the first app has been blocked the home screen stays under every app */
+.scene.after .l-home{opacity:1}.scene.after .l-feed,.scene.after .l-feed-live{display:none}
+.target .lock{background:#5b5b61}
