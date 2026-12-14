@@ -205,7 +205,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}footer span{margin-right:auto}
 /* phones play the recorded loop instead of the live scene */
 .scene-film{display:none}
 @media (max-width:720px),(pointer:coarse) and (max-height:540px){
- .scene{display:none}.scene-film{display:block;width:min(300px,78vw);aspect-ratio:9/19.5;margin-inline:auto;border-radius:44px;background:#0B0E18;object-fit:cover}
+ .scene{display:none}.scene-film{display:block;height:min(650px,calc(100svh - 112px));width:auto;max-width:78vw;aspect-ratio:9/19.5;margin-inline:auto;border-radius:44px;background:#0B0E18;object-fit:cover}
  .beats li{opacity:1}.replay{display:none}
 }
 
