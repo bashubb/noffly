@@ -26,24 +26,34 @@ if(sleeper){let t;const wake=on=>{sleeper.classList.toggle('awake',on);sleeper.s
  sleeper.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){clearTimeout(t);wake(true)}});
  sleeper.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')wake(false)})}
 
-// a night with Noffly: feed, heads-up, the lock, the shield. Plays while on screen; reduced motion shows the shield.
+// a night with Noffly: the feed stops (a like, a comment), a heads-up, the lock, the shield, the greyed icon.
 const scene=document.getElementById('scene');
-if(scene){const clock=document.getElementById('clock'),btext=document.getElementById('btext'),beats=[...document.querySelectorAll('.beats li')],target=scene.querySelector('.target'),btn=scene.querySelector('.btn1');
+if(scene){const $=id=>document.getElementById(id),clock=$('clock'),btext=$('btext'),track=$('track'),sheet=$('sheet'),typed=$('typed'),mine=$('mine'),post=scene.querySelector('.inp u'),
+  beats=[...document.querySelectorAll('.beats li')],target=$('tgt'),btn=scene.querySelector('.btn1'),op=scene.querySelector('.l-open'),like=scene.querySelector('.like'),heart=scene.querySelector('.bigheart'),likes=scene.querySelector('.likes');
  let timers=[],visible=false;
- const set=(s,t,b)=>{scene.dataset.s=s;if(t)clock.textContent=t;if(b!=null)beats.forEach((e,i)=>e.classList.toggle('on',i===b))};
  const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
- const play=()=>{timers.forEach(clearTimeout);timers=[];btn.classList.remove('press');target.classList.remove('tap');
-  set('feed','22:18',-1);
-  at(1800,()=>{btext.textContent='10 minutes. Finish the thing, not the feed.';set('n1','22:20',0)});
-  at(5600,()=>set('feed'));
-  at(6600,()=>{btext.textContent="Time\u2019s up.";set('n2','22:30',1)});
-  at(9600,()=>set('home'));
-  at(10800,()=>{const a=target.getBoundingClientRect(),s=scene.getBoundingClientRect();scene.querySelector('.l-open').style.setProperty('--ox',((a.left+a.width/2-s.left)/s.width*100)+'%');scene.querySelector('.l-open').style.setProperty('--oy',((a.top+a.height/2-s.top)/s.height*100)+'%');target.classList.add('tap');set('tap')});
-  at(11200,()=>set('open'));
-  at(11700,()=>set('shield',null,2));
-  at(15200,()=>btn.classList.add('press'));
-  at(15600,()=>{btn.classList.remove('press');target.classList.remove('tap');set('home')});
-  at(18000,()=>{if(visible)play()})};
- if(calm){set('shield','22:31',2)}else{
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)play();else{timers.forEach(clearTimeout)}},{threshold:.4}).observe(scene);
+ const set=(s,t,b)=>{scene.dataset.s=s;if(t)clock.textContent=t;if(b!=null)beats.forEach((e,i)=>e.classList.toggle('on',i===b))};
+ const home=on=>scene.classList.toggle('home',on);
+ const reset=()=>{timers.forEach(clearTimeout);timers=[];home(false);target.classList.remove('tap','locked');btn.classList.remove('press');sheet.classList.remove('up');mine.classList.remove('on');post.classList.remove('go');typed.textContent='';like.classList.remove('on');heart.classList.remove('pop');likes.textContent='1,204 likes';track.style.transition='none';track.style.setProperty('--y','0px');void track.offsetWidth;track.style.transition='';set('feed','22:18',-1)};
+ const type=(txt,from)=>{[...txt].forEach((c,i)=>at(from+i*140,()=>{typed.textContent=txt.slice(0,i+1);post.classList.add('go')}))};
+ const play=()=>{reset();
+  at(900,()=>{like.classList.add('on');heart.classList.remove('pop');void heart.getBoundingClientRect();heart.classList.add('pop');likes.textContent='1,205 likes'});
+  at(2300,()=>track.style.setProperty('--y','-452px'));
+  at(3800,()=>sheet.classList.add('up'));
+  at(4300,()=>{btext.textContent='10 minutes. Finish the thing, not the feed.';set('n1','22:20',0)});
+  type('same lol',4700);
+  at(6200,()=>{mine.classList.add('on');typed.textContent='';post.classList.remove('go')});
+  at(7000,()=>{sheet.classList.remove('up');set('feed')});
+  at(7800,()=>track.style.setProperty('--y','-904px'));
+  at(9000,()=>{btext.textContent='Time’s up.';set('n2','22:30',1)});
+  at(11400,()=>{home(true);set('home')});
+  at(12200,()=>target.classList.add('locked'));
+  at(13800,()=>{const a=target.getBoundingClientRect(),s=scene.getBoundingClientRect();op.style.setProperty('--ox',((a.left+a.width/2-s.left)/s.width*100)+'%');op.style.setProperty('--oy',((a.top+a.height/2-s.top)/s.height*100)+'%');target.classList.add('tap')});
+  at(14200,()=>{target.classList.remove('tap');set('open')});
+  at(14700,()=>set('shield',null,2));
+  at(18400,()=>btn.classList.add('press'));
+  at(18800,()=>{btn.classList.remove('press');set('back')});
+  at(23000,()=>{if(visible)play()})};
+ if(calm){reset();home(true);target.classList.add('locked');set('home','22:31',2)}else{
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)play();else timers.forEach(clearTimeout)},{threshold:.4}).observe(scene);
   document.getElementById('replay').addEventListener('click',play)}}
