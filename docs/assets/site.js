@@ -1,5 +1,5 @@
 document.documentElement.classList.add('js');
-const film=/[?&]film\b/.test(location.search);if(film){document.documentElement.classList.add('film');document.documentElement.style.setProperty('--k',innerWidth/320)}
+const tt=/[?&]tiktok\b/.test(location.search),film=tt||/[?&]film\b/.test(location.search);if(film){document.documentElement.classList.add('film');document.documentElement.style.setProperty('--k',tt?1340/693.33:innerWidth/320)}if(tt)document.documentElement.classList.add('tiktok');
 const once=(els,margin,step=0)=>{const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{setTimeout(()=>e.target.classList.add('on'),i*step);io.unobserve(e.target)}),{rootMargin:margin});els.forEach(el=>io.observe(el))};
 once(document.querySelectorAll('.reveal'),'0px 0px -8% 0px');
 const line=document.querySelector('.tagline p');
@@ -38,7 +38,7 @@ if(scene){const $=id=>document.getElementById(id),clock=$('clock'),btext=$('btex
  const TUBE=[['Alex','this is so chill'],['mina','who else is up at 2am'],['K.','first time here, loving it'],['dan_99','LET\u2019S GOO'],['ola','hi from poland'],['sam','can\u2019t sleep again lol'],['juno','one more video then bed'],['pat','the vibe'],['rin','playing this on repeat'],['lu','it\u2019s so late']];
  const COL=['#6A7AC9','#E8A598','#9CC4B0','#D9B3E0','#EBC18A','#8FB8D9'];
  let timers=[],ticker,tubeTick,clipTick,visible=false,tick=0,ti=0;
- const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+ const T=tt?.65:1,at=(ms,fn)=>timers.push(setTimeout(fn,ms*T));
  const set=(s,t,b)=>{scene.dataset.s=s;if(t)clock.textContent=t;if(b!=null)beats.forEach((e,i)=>e.classList.toggle('on',i===b))};
  const home=on=>scene.classList.toggle('home',on);
  const show=id=>$(id).classList.add('on');
@@ -90,7 +90,10 @@ if(scene){const $=id=>document.getElementById(id),clock=$('clock'),btext=$('btex
   at(33400,()=>{clstack.classList.add('next');clwho.textContent='@tomas';clcap.textContent='the sea at 1am';clheart.classList.remove('liked')});
   at(34500,()=>pop(cldbl));
   night(30600,'Clips',tgt3,'23:30','23:40',()=>clearInterval(clipTick));
-  at(41900,()=>{if(visible)play()})};
+  if(tt){const cap=$('tcap'),end=$('tend');
+   [[0,'POV: it\u2019s 1am.<br>\u201COne more video.\u201D'],[2200,'Noffly warns you first'],[4300,'Then it\u2019s bedtime'],[5600,'Open a blocked app<br>and meet the shield'],[8000,'Swipe it away.<br>It stays locked.'],[10400,'Live streams too'],[15800,'Same shield'],[20400,'Chats too'],[26000,'Same shield'],[30600,'Short videos too'],[36200,'Same shield'],[38800,'Locked until morning.']].forEach(c=>at(c[0],()=>{cap.innerHTML=c[1]}));
+   at(40700,()=>{cap.innerHTML='';end.classList.add('on')})}
+  else at(41900,()=>{if(visible)play()})};
  if(calm){reset();home(true);locks.forEach(l=>l.classList.add('locked'));set('home','22:31',2)}else{
   new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)play();else{timers.forEach(clearTimeout);[ticker,tubeTick,clipTick].forEach(clearInterval)}},{threshold:.4}).observe(scene);
   document.getElementById('replay').addEventListener('click',play)}}
