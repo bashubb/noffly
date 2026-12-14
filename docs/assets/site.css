@@ -250,3 +250,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}footer span{margin-right:auto}
 /* once the first app has been blocked the home screen stays under every app */
 .scene.after .l-home{opacity:1}.scene.after .l-feed,.scene.after .l-feed-live{display:none}
 .target .lock{background:#5b5b61}
+/* blocked icon: still the app, greyed out, with a small hourglass in the bottom-right corner */
+.target .face{transition:filter .6s var(--ease)}.target.locked .face{filter:grayscale(1) brightness(.62)}
+.target .lock{inset:auto 3px 3px auto;width:36%;height:36%;border-radius:50%;background:#2E2E33;transform:scale(.6);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.target.locked .lock{transform:none}.target .lock svg{width:60%;height:60%}
