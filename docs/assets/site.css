@@ -166,3 +166,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:24px}footer span{margin-right:auto}
 .replay{grid-column:2;text-align:center;margin-top:-32px}.replay button{background:none;border:0;color:var(--muted);font:600 14px Outfit,sans-serif;cursor:pointer;padding:8px 16px}
 @media (max-width:720px),(pointer:coarse) and (max-height:540px){.watch .wrap{grid-template-columns:1fr;gap:32px}.scene{margin-inline:auto;width:min(300px,78vw)}.replay{grid-column:1;margin-top:-16px}.beats li{padding:12px 16px}}
 @media (prefers-reduced-motion:reduce){.track,.sheet,.banner,.l-feed,.l-home,.l-shield,.target .lock{transition:none}.bigheart.pop{animation:none}}
+
+/* the feed never stops: hearts fly, videos play, comments type themselves */
+.track.rolling{animation:roll 12.5s linear forwards}@keyframes roll{to{transform:translateY(-1250px)}}
+.l-feed-live{position:absolute;inset:0;z-index:4;pointer-events:none;transition:opacity .6s var(--ease)}.scene.home .l-feed-live{opacity:0}
+.floaties{position:absolute;inset:0;overflow:hidden}
+.fl{position:absolute;bottom:70px;width:24px;height:24px;fill:var(--c,#FF3B5C);opacity:0;animation:fl 2.6s ease-out forwards}.fl svg{width:100%;height:100%;display:block}
+@keyframes fl{0%{opacity:0;transform:translate(0,0) scale(.5)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-440px) scale(1.15)}}
+.dbl{position:absolute;left:50%;top:44%;width:92px;height:92px;margin:-46px 0 0 -46px;fill:#fff;opacity:0}.dbl.pop{animation:pop .9s var(--ease)}
+.chat{position:absolute;left:12px;right:64px;bottom:26px;display:grid;gap:8px;align-content:end;font-size:13px;line-height:18px;color:#fff}
+.chat p{background:#10131Fe0;border-radius:16px;padding:7px 12px;width:max-content;max-width:100%;animation:cin .4s var(--ease)}.chat p b{font-weight:600;margin-right:6px;color:#C9CEDB}.chat p.old{opacity:.45;transition:opacity .5s var(--ease)}
+.chat p.typing span::after{content:"";display:inline-block;width:1.5px;height:14px;background:#5AA2FF;margin-left:1px;vertical-align:-2px;animation:caret 1s steps(1) infinite}
+@keyframes cin{from{opacity:0;transform:translateY(10px)}}
+.vbadge{position:absolute;top:10px;right:10px;padding:3px 9px;border-radius:12px;background:#10131Fcc;color:#fff;font:600 12px/18px -apple-system,system-ui,sans-serif;font-style:normal}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff40;display:block}.vbar u{display:block;height:100%;background:#fff;transform-origin:0 50%;animation:vbar 5s linear infinite}@keyframes vbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.vbar u,.fl{animation:none}}
