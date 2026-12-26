@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6839821211">
+<title>Sleep Calculator: What Time to Go to Bed | Noffly</title>
+<meta name="description" content="Find the best time to go to bed or wake up, counted in 90-minute sleep cycles. Enter a wake-up time or bedtime and see your options.">
+<meta name="theme-color" content="#121726">
+<link rel="canonical" href="https://bashubb.com/noffly/tools/sleep-calculator/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Noffly">
+<meta property="og:title" content="Sleep Calculator: What Time to Go to Bed | Noffly">
+<meta property="og:description" content="Find the best time to go to bed or wake up, counted in 90-minute sleep cycles. Enter a wake-up time or bedtime and see your options.">
+<meta property="og:url" content="https://bashubb.com/noffly/tools/sleep-calculator/">
+<meta property="og:image" content="https://bashubb.com/noffly/assets/social.jpg?v=2">
+<meta property="og:image:alt" content="Noffly locks the apps you scroll at night, on your schedule.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sleep Calculator: What Time to Go to Bed | Noffly">
+<meta name="twitter:description" content="Find the best time to go to bed or wake up, counted in 90-minute sleep cycles. Enter a wake-up time or bedtime and see your options.">
+<meta name="twitter:image" content="https://bashubb.com/noffly/assets/social.jpg?v=2">
+<link rel="icon" href="../../assets/favicon-32.png?v=2" sizes="32x32">
+<link rel="icon" href="../../assets/favicon-192.png?v=2" sizes="192x192">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="../../assets/site.css?v=42">
+<link rel="stylesheet" href="../../assets/guide.css?v=1">
+<link rel="stylesheet" href="../../assets/tool.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><nav class="wrap" aria-label="Main">
+<a class="brand" href="../../"><img src="../../assets/favicon-192.png?v=2" alt="" width="32" height="32">Noffly</a>
+<a class="nav wide" href="../../#how">How it works</a>
+<a class="nav wide" href="../../#faq">Questions</a>
+<a class="nav" href="../../support/">Support</a>
+<a class="nav dl" href="https://apps.apple.com/app/id6839821211?pt=126992575&amp;ct=web_noffly_guide&amp;mt=8" data-app="noffly" data-placement="guide">Download</a>
+</nav></header>
+<style>#main{--tool-accent:#EBC18A;--tool-on:#121726}.tool-cta a.btn{display:inline-block;padding:11px 22px;border-radius:9999px;text-decoration:none;font-weight:700;background:#EBC18A;color:#121726}.tool input[type=time]{color-scheme:dark}</style><main id="main" class="doc-page">
+<section class="doc-head">
+  <div class="wrap doc">
+    <p class="crumbs"><a href="../../">Noffly</a> · Free tool</p>
+    <h1>Sleep calculator: what time to go to bed</h1>
+    <p class="lead">Pick the time you need to wake up and see when to go to bed, or enter your bedtime and see when to wake. Times are counted in 90-minute sleep cycles.</p><div class="badges"><span class="badge">90-minute cycles</span><span class="badge">Wake time or bedtime</span><span class="badge">An estimate, not medical advice</span><span class="badge">Nothing stored</span></div>
+  </div>
+</section>
+<section class="doc-body">
+  <div class="wrap doc">
+  <div class="tool">
+    <div class="night">
+      <div class="moon" aria-hidden="true"></div>
+      <fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="hint" style="padding:0;margin:0 0 6px">What do you know?</legend>
+      <div class="seg">
+        <label class="check" style="margin:0"><input type="radio" name="mode" value="wake" checked> I know when I wake up</label>
+        <label class="check" style="margin:0"><input type="radio" name="mode" value="bed"> I know when I go to bed</label>
+      </div></fieldset>
+      <div class="row">
+        <div><label for="time" id="time-label">I want to wake up at <span class="hint"></span></label>
+        <input id="time" type="time" value="07:00" aria-describedby="time-err"><p class="err" id="time-err" role="alert"></p>
+        <p style="margin-top:8px"><button type="button" id="now" hidden>Use the current time</button></p></div>
+        <div><label for="fall">Minutes to fall asleep</label>
+        <input id="fall" type="number" inputmode="numeric" min="0" max="120" value="15" aria-describedby="fall-err"><p class="err" id="fall-err" role="alert"></p></div>
+      </div>
+    </div>
+    <div id="res" role="status" aria-live="polite">
+      <h2 id="res-head"></h2>
+      <ul class="times" id="times"></ul>
+      <p class="muted" style="margin-top:12px">Choose a time to set it as your bedtime below.</p>
+    </div>
+    <div class="tool-cta" id="tool-cta" hidden>
+      <p><strong>Make the time stick.</strong> In Noffly you set your night once, and the apps you scroll lock at <strong id="cta-time"></strong>, so your phone is not what keeps you up.</p>
+      <a class="btn" href="https://apps.apple.com/app/id6839821211?pt=126992575&amp;ct=web_noffly_tool&amp;mt=8" data-app="noffly" data-placement="tool">Get Noffly for iPhone</a>
+    </div>
+    <p class="tool-note">An estimate, not medical advice. A cycle is taken as 90 minutes and you fall asleep after the minutes you enter; real cycles and sleep needs differ from person to person. The page works offline in your browser and stores nothing.</p>
+  </div>
+
+<h2>What is a sleep cycle?</h2>
+<p>A night of sleep is not one flat stretch. You move through repeating cycles: lighter sleep, deeper sleep and dreaming (REM) sleep, then back towards light sleep before the next cycle starts. In adults a cycle lasts about 90 minutes on average. It varies from person to person and from night to night, so treat 90 minutes as a working average, not a rule.</p>
+<div class="cyc-explain">
+<div><b>Why the calculator counts cycles</b><p>If you wake near the end of a cycle, when sleep is lighter, many people find it easier to get up than if the alarm lands in the middle of deep sleep. Times that fit whole cycles give you the best chance of that. It is a tendency, not a guarantee.</p></div>
+<div><b>Why it adds minutes to fall asleep</b><p>The clock only starts when you are asleep. If it usually takes you 15 minutes, the bedtime shown is 15 minutes earlier than the first cycle. Change the number to match your own nights.</p></div>
+<div><b>What we suggest</b><p>Five cycles, 7 hours 30 minutes, is marked Suggested. Adult guidelines from sleep societies say at least 7 hours, so cards of 7 hours or more are tagged and shorter ones are marked Short night.</p></div>
+</div>
+<div class="tool-card" style="margin-top:20px"><b>A night of five cycles</b>
+<div class="nightbar" aria-hidden="true"><i>90</i><i>90</i><i>90</i><i>90</i><i>90</i></div>
+<div class="nightcap"><span>Each block is 90 minutes</span><span>5 cycles = 7 h 30 min</span></div></div>
+<h2>How to use it</h2>
+<p>Choose whether you know your wake-up time or your bedtime, check the minutes you usually need to fall asleep, and tap the card that fits your night. If you often sleep badly, feel unrested for weeks or have trouble sleeping, talk to a doctor: a calculator cannot tell what your body needs.</p>
+<h2>What if I cannot stop scrolling in bed?</h2>
+<p>The bedtime on paper only helps if the phone lets you keep it. See <a href="../../guides/how-to-stop-doomscrolling/">how to stop doomscrolling at night</a> and <a href="../../guides/block-apps-at-night-iphone/">how to block apps at night</a>. You can also work out <a href="../screen-time-calculator/">how much time bedtime scrolling takes</a>.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Noffly</span>
+<a href="../../support/">Support</a><a href="../../privacy/">Privacy policy</a><a href="https://apps.apple.com/app/id6839821211?pt=126992575&amp;ct=web_noffly_guide&amp;mt=8" data-app="noffly" data-placement="guide">App Store</a>
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></div></footer>
+<script src="../../assets/sleep-calc.js?v=2"></script>
+</body>
+</html>

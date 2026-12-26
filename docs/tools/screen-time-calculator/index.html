@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6839821211">
+<title>Bedtime Scrolling Calculator: Hours a Year | Noffly</title>
+<meta name="description" content="Find out how many hours a year bedtime scrolling adds up to, and what you get back if you cut it. Plain arithmetic, nothing is stored.">
+<meta name="theme-color" content="#121726">
+<link rel="canonical" href="https://bashubb.com/noffly/tools/screen-time-calculator/">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Noffly">
+<meta property="og:title" content="Bedtime Scrolling Calculator: Hours a Year | Noffly">
+<meta property="og:description" content="Find out how many hours a year bedtime scrolling adds up to, and what you get back if you cut it. Plain arithmetic, nothing is stored.">
+<meta property="og:url" content="https://bashubb.com/noffly/tools/screen-time-calculator/">
+<meta property="og:image" content="https://bashubb.com/noffly/assets/social.jpg?v=2">
+<meta property="og:image:alt" content="Noffly locks the apps you scroll at night, on your schedule.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bedtime Scrolling Calculator: Hours a Year | Noffly">
+<meta name="twitter:description" content="Find out how many hours a year bedtime scrolling adds up to, and what you get back if you cut it. Plain arithmetic, nothing is stored.">
+<meta name="twitter:image" content="https://bashubb.com/noffly/assets/social.jpg?v=2">
+<link rel="icon" href="../../assets/favicon-32.png?v=2" sizes="32x32">
+<link rel="icon" href="../../assets/favicon-192.png?v=2" sizes="192x192">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="../../assets/site.css?v=42">
+<link rel="stylesheet" href="../../assets/guide.css?v=1">
+<link rel="stylesheet" href="../../assets/tool.css?v=11">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><nav class="wrap" aria-label="Main">
+<a class="brand" href="../../"><img src="../../assets/favicon-192.png?v=2" alt="" width="32" height="32">Noffly</a>
+<a class="nav wide" href="../../#how">How it works</a>
+<a class="nav wide" href="../../#faq">Questions</a>
+<a class="nav" href="../../support/">Support</a>
+<a class="nav dl" href="https://apps.apple.com/app/id6839821211?pt=126992575&amp;ct=web_noffly_guide&amp;mt=8" data-app="noffly" data-placement="guide">Download</a>
+</nav></header>
+<style>#main{--tool-accent:#EBC18A;--tool-on:#121726}.tool-cta a.btn{display:inline-block;padding:11px 22px;border-radius:9999px;text-decoration:none;font-weight:700;background:#EBC18A;color:#121726}</style><main id="main" class="doc-page">
+<section class="doc-head">
+  <div class="wrap doc hero-m"><img class="mascot" src="../../assets/mascot.png" width="120" height="120" alt="" aria-hidden="true">
+    <p class="crumbs"><a href="../../">Noffly</a> · Free tool</p>
+    <h1>How much time does bedtime scrolling take?</h1>
+    <p class="lead">Enter the minutes you scroll in bed to see what they add up to over a year. It is plain arithmetic, and nothing you type is stored.</p><div class="badges"><span class="badge">Plain arithmetic</span><span class="badge">Takes 10 seconds</span><span class="badge">Nothing stored</span></div>
+  </div>
+</section>
+<section class="doc-body">
+  <div class="wrap doc">
+  <div class="tool">
+    <div class="tool-card">
+      <div class="row">
+        <div><label for="mins">Minutes scrolling in bed <span class="hint">(per night)</span></label>
+        <input id="mins" type="number" inputmode="numeric" min="1" max="600" placeholder="45" aria-describedby="mins-err"><p class="err" id="mins-err" role="alert"></p></div>
+        <div><label for="nights">Nights a week</label>
+        <input id="nights" type="number" inputmode="numeric" min="1" max="7" value="7" aria-describedby="nights-err"><p class="err" id="nights-err" role="alert"></p></div>
+        <div><label for="want">Minutes you would like instead <span class="hint">(optional)</span></label>
+        <input id="want" type="number" inputmode="numeric" min="0" max="600" placeholder="0" aria-describedby="want-err"><p class="err" id="want-err" role="alert"></p></div>
+      </div>
+    </div>
+    <div class="tool-card" id="out" role="status" aria-live="polite" hidden>
+      <p class="muted" style="margin:0 0 4px">Bedtime scrolling adds up to</p>
+      <p class="hero-num"><span id="o-hours"></span> <span style="font-size:.4em;font-weight:600;letter-spacing:0">hours a year</span></p>
+      <div class="stats">
+        <div class="stat"><b id="o-days"></b><span>full days every year</span></div>
+        <div class="stat"><b id="o-work"></b><span>eight-hour workdays</span></div>
+        <div class="stat"><b id="o-10"></b><span>hours over ten years</span></div>
+      </div>
+      <p id="o-saved" hidden style="margin:16px 0 0;font-weight:600"></p>
+    </div>
+    <div class="tool-cta" id="tool-cta" hidden>
+      <p><strong>Take those evenings back.</strong> Noffly locks the apps you scroll at night, on the schedule you set, so you stop on purpose instead of by willpower.</p>
+      <a class="btn" href="https://apps.apple.com/app/id6839821211?pt=126992575&amp;ct=web_noffly_tool&amp;mt=8" data-app="noffly" data-placement="tool">Get Noffly for iPhone</a>
+    </div>
+    <p class="tool-note">The result is minutes × nights × 52 weeks. It does not measure your real usage: check the number in Settings > Screen Time on your iPhone.</p>
+  </div>
+
+<h2>How to use the number</h2>
+<p>If the total surprises you, start with one change: pick the time your phone stops being allowed in bed. See <a href="../../guides/how-to-stop-doomscrolling/">how to stop doomscrolling at night</a> and <a href="../../guides/block-apps-at-night-iphone/">how to block apps at night</a> for what that looks like in Noffly.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Noffly</span>
+<a href="../../support/">Support</a><a href="../../privacy/">Privacy policy</a><a href="https://apps.apple.com/app/id6839821211?pt=126992575&amp;ct=web_noffly_guide&amp;mt=8" data-app="noffly" data-placement="guide">App Store</a>
+<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></div></footer>
+<script src="../../assets/screen-time.js?v=1"></script>
+</body>
+</html>
