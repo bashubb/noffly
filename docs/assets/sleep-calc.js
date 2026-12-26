@@ -34,7 +34,7 @@
   function mode() { return document.querySelector('input[name="mode"]:checked').value; }
 
   function labelFor() {
-    $("time-label").firstChild.textContent = mode() === "wake" ? "I want to wake up at " : "I am going to bed at ";
+    $("time-text").textContent = mode() === "wake" ? "I want to wake up at" : "I am going to bed at";
     nowBtn.hidden = mode() !== "bed";
   }
 

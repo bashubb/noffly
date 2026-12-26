@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="../../assets/site.css?v=42">
 <link rel="stylesheet" href="../../assets/guide.css?v=1">
-<link rel="stylesheet" href="../../assets/tool.css?v=1">
+<link rel="stylesheet" href="../../assets/tool.css?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sleep calculator: what time to go to bed", "description": "Find the best time to go to bed or wake up, counted in 90-minute sleep cycles. Enter a wake-up time or bedtime and see your options.", "url": "https://bashubb.com/noffly/tools/sleep-calculator/", "image": "https://bashubb.com/noffly/assets/og/sleep-calculator.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "bashubb", "url": "https://bashubb.com/"}}</script>
 </head>
 <body>
@@ -49,7 +49,8 @@
 </section>
 <section class="doc-body">
   <div class="wrap doc">
-  <div class="tool">
+  <div class="tool"><div class="tool-art"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Five sleep cycles of 90 minutes drawn as waves under a moon"><mask id="moonm"><rect width="320" height="180" fill="#fff"/><circle cx="68" cy="44" r="22" fill="#000"/></mask><circle class="acc" cx="52" cy="52" r="26" mask="url(#moonm)"/><circle class="dot" cx="110" cy="30" r="2"/><circle class="dot" cx="140" cy="48" r="1.6"/><circle class="dot" cx="250" cy="28" r="2"/><circle class="dot" cx="285" cy="52" r="1.6"/><circle class="dot" cx="200" cy="38" r="1.4"/><path class="wave" d="M16 132q23 -58 46 0t46 0t46 0t46 0t46 0t46 0"/><path class="ln" d="M108 152v8h46v-8"/><text class="txt" x="131" y="174" text-anchor="middle">90 min</text><rect class="f2" x="254" y="118" width="48" height="24" rx="6"/><rect class="acc" x="258" y="104" width="22" height="16" rx="8"/></svg><ol class="art-steps"><li><b>1</b><span>Pick wake-up time or bedtime</span></li><li><b>2</b><span>See times in whole cycles</span></li><li><b>3</b><span>Choose one and set it in Noffly</span></li></ol></div>
+
     <div class="night">
       <div class="moon" aria-hidden="true"></div>
       <fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="hint" style="padding:0;margin:0 0 6px">What do you know?</legend>
@@ -58,11 +59,11 @@
         <label class="check" style="margin:0"><input type="radio" name="mode" value="bed"> I know when I go to bed</label>
       </div></fieldset>
       <div class="row">
-        <div><label for="time" id="time-label">I want to wake up at <span class="hint"></span></label>
+        <div><label for="time" id="time-label"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="time-text">I want to wake up at</span><span class="hint"></span></label>
         <input id="time" type="time" value="07:00" aria-describedby="time-err"><p class="err" id="time-err" role="alert"></p>
         <p style="margin-top:8px"><button type="button" id="now" hidden>Use the current time</button></p></div>
-        <div><label for="fall">Minutes to fall asleep</label>
-        <input id="fall" type="number" inputmode="numeric" min="0" max="120" value="15" aria-describedby="fall-err"><p class="err" id="fall-err" role="alert"></p></div>
+        <div><label for="fall"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3v3l4 6-4 6v3M16 3v3l-4 6 4 6v3"/></svg>Minutes to fall asleep</label>
+        <span class="fld" data-unit="min"><span class="fld" data-unit="min"><input id="fall" type="number" inputmode="numeric" min="0" max="120" value="15" aria-describedby="fall-err"></span></span><p class="err" id="fall-err" role="alert"></p></div>
       </div>
     </div>
     <div id="res" role="status" aria-live="polite">
@@ -97,6 +98,6 @@
 <footer><div class="wrap"><span>© 2026 Noffly</span>
 <a href="../../support/">Support</a><a href="../../privacy/">Privacy policy</a><a href="https://apps.apple.com/app/id6839821211?pt=126992575&amp;ct=web_noffly_guide&amp;mt=8" data-app="noffly" data-placement="guide">App Store</a>
 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></div></footer>
-<script src="../../assets/sleep-calc.js?v=2"></script>
+<script src="../../assets/sleep-calc.js?v=3"></script>
 </body>
 </html>

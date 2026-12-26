@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="../../assets/site.css?v=42">
 <link rel="stylesheet" href="../../assets/guide.css?v=1">
-<link rel="stylesheet" href="../../assets/tool.css?v=12">
+<link rel="stylesheet" href="../../assets/tool.css?v=14">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "How much time does bedtime scrolling take?", "description": "Find out how many hours a year bedtime scrolling adds up to, and what you get back if you cut it. Plain arithmetic, nothing is stored.", "url": "https://bashubb.com/noffly/tools/screen-time-calculator/", "image": "https://bashubb.com/noffly/assets/og/screen-time-calculator.jpg", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "inLanguage": "en", "publisher": {"@type": "Organization", "name": "bashubb", "url": "https://bashubb.com/"}}</script>
 </head>
 <body>
@@ -49,15 +49,16 @@
 </section>
 <section class="doc-body">
   <div class="wrap doc">
-  <div class="tool">
+  <div class="tool"><div class="tool-art"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="A phone feed next to a ring showing hours a year"><rect class="f2" x="46" y="12" width="78" height="156" rx="16" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/><rect class="f1" x="56" y="34" width="58" height="26" rx="6"/><rect class="f1" x="56" y="66" width="58" height="26" rx="6"/><rect class="acc" x="56" y="98" width="58" height="26" rx="6"/><rect class="f1" x="56" y="130" width="58" height="26" rx="6"/><circle class="ring" cx="226" cy="90" r="54"/><circle class="ringfill" cx="226" cy="90" r="54" stroke-dasharray="230 340" transform="rotate(-90 226 90)"/><path class="ln" d="M226 62v30l18 12"/><text class="txt" x="226" y="170" text-anchor="middle">hours a year</text></svg><ol class="art-steps"><li><b>1</b><span>Enter minutes in bed</span></li><li><b>2</b><span>See the year in hours and days</span></li><li><b>3</b><span>Decide what to take back</span></li></ol></div>
+
     <div class="tool-card">
       <div class="row">
-        <div><label for="mins">Minutes scrolling in bed <span class="hint">(per night)</span></label>
-        <input id="mins" type="number" inputmode="numeric" min="1" max="600" placeholder="45" aria-describedby="mins-err"><p class="err" id="mins-err" role="alert"></p></div>
-        <div><label for="nights">Nights a week</label>
-        <input id="nights" type="number" inputmode="numeric" min="1" max="7" value="7" aria-describedby="nights-err"><p class="err" id="nights-err" role="alert"></p></div>
-        <div><label for="want">Minutes you would like instead <span class="hint">(optional)</span></label>
-        <input id="want" type="number" inputmode="numeric" min="0" max="600" placeholder="0" aria-describedby="want-err"><p class="err" id="want-err" role="alert"></p></div>
+        <div><label for="mins"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Minutes scrolling in bed <span class="hint">(per night)</span></label>
+        <span class="fld" data-unit="min"><input id="mins" type="number" inputmode="numeric" min="1" max="600" placeholder="45" aria-describedby="mins-err"></span><p class="err" id="mins-err" role="alert"></p></div>
+        <div><label for="nights"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>Nights a week</label>
+        <span class="fld" data-unit="per week"><input id="nights" type="number" inputmode="numeric" min="1" max="7" value="7" aria-describedby="nights-err"></span><p class="err" id="nights-err" role="alert"></p></div>
+        <div><label for="want"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3v3l4 6-4 6v3M16 3v3l-4 6 4 6v3"/></svg>Minutes you would like instead <span class="hint">(optional)</span></label>
+        <span class="fld" data-unit="min"><input id="want" type="number" inputmode="numeric" min="0" max="600" placeholder="0" aria-describedby="want-err"></span><p class="err" id="want-err" role="alert"></p></div>
       </div>
     </div>
     <div class="tool-card" id="out" role="status" aria-live="polite" hidden>
